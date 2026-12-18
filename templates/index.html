@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/img/sketch.png">
+<title>MIRA · Find a moment</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<script defer src="/static/js/main.js"></script>
+<main>
+<section id="home">
+<header><b>MIRA</b><span>Visual Archive</span></header>
+<div class="chair"></div><div class="fruit"></div>
+<form id="search">
+<h1><span>Find a moment</span><i></i></h1>
+<div class="modes"><button type="button" id="textMode" aria-pressed="true">文字搜图</button><button type="button" id="imageMode" aria-pressed="false">图片搜文</button></div>
+<div class="entry">
+<input id="query" aria-label="搜索文字" maxlength="2000" placeholder="a quiet afternoon" autocomplete="off">
+<label id="pick" hidden><input type="file" id="file" accept="image/jpeg,image/png,image/webp"><span id="filename">＋ 选择图片</span></label>
+<select id="k" aria-label="返回结果数"></select>
+<button id="go" aria-label="搜索">→</button>
+</div>
+<p id="status" role="status"></p>
+<img id="preview" hidden alt="待检索的图片">
+</form>
+<a href="#results" id="down">↓<br>View results</a>
+</section>
+<section id="results" hidden aria-label="检索结果">
+<header><b>MIRA</b><a href="#home">回到搜索 ↑</a></header>
+<div class="content">
+<div class="line"><h2 id="title"></h2><span id="count"></span></div>
+<div class="chart"><div>Matching scores<small id="best"></small></div><img id="plot" alt="按图库编号显示的全部匹配分数"><p id="chartError" hidden role="status">图表加载失败，请重新搜索。</p></div>
+<div id="grid"></div>
+</div>
+</section>
+</main>
+<dialog><button id="close" aria-label="关闭">×</button><img id="large" alt=""><h3></h3><p id="desc"></p></dialog>
+</html>
+
